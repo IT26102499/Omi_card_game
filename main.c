@@ -3,6 +3,7 @@
 #include <time.h>
 
 #include "card.h"
+#include "player.h"
 
 
 
@@ -47,7 +48,7 @@ int main ()
 	deckposition = distributeFirstCards(deck, players);
 
 	printf ("\nFrist distribution completed.\n");
-	printf ("Deck position : %d\n", deckposition);
+	printf ("\nDeck position : %d\n", deckposition);
 
 	//Display each players card count
 	
@@ -56,7 +57,9 @@ int main ()
 		printf("Players %d : %d card\n", j + 1, players[j].cardCount);
 	}
 
-	printf("Deck position : %d\n", deckposition);
+	//Display the player1(human player) initial four cards
+	
+	displayHand(players[0]);
 
 	//Trump selection
 	
@@ -67,22 +70,11 @@ int main ()
 	deckposition = distributeRemainingCards(deck, players);
 
 	printf ("\nRemaining distribution completed. \n");
+	printf ("\nDeck position : %d\n", deckposition);
 
-	//Display all players hand for testing
+	//Display the player1's (human player) complete hand
 	
-	for (int j = 0; j < 4; j++)
-	{
-		printf("\nPlayer %d (%d cards): \n", j + 1, players[j].cardCount);
-
-		for(int i = 0; i < players[j].cardCount; i++)
-		{
-			printf("%d. ", i + 1);
-
-			showCard(players[j].hand[i]);
-
-			printf ("\n");
-		}
-	}
+	displayHand(players[0]);
 
 
 	return 0;
