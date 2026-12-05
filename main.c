@@ -45,16 +45,6 @@ int main ()
 	
 	int deckposition = distributeFirstCards(deck, players);
 
-	printf ("\nFrist distribution completed.\n");
-	printf ("\nDeck position : %d\n", deckposition);
-
-	//Display each players card count
-	
-	for (int j = 0; j < 4; j++)
-	{
-		printf("Players %d : %d card\n", j + 1, players[j].cardCount);
-	}
-
 	//Display the player1(human player) initial four cards
 	
 	displayHand(players[0]);
@@ -77,9 +67,6 @@ int main ()
 	//Distribute the remaining four cards
 	
 	deckposition = distributeRemainingCards(deck, players);
-
-	printf ("\nRemaining distribution completed. \n");
-	printf ("\nDeck position : %d\n", deckposition);
 
 	//Display the player1's (human player) complete hand
 	
