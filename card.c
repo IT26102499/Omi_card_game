@@ -62,7 +62,7 @@ void showCard(Card card)
 
 	const char *suits[] =
 	{
-		"Hearts", "Diamonds", "Clubs", "Spades"
+		"Clubs", "Diamonds", "Hearts", "Spades"
 	};
 
 	//Display card details

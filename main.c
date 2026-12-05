@@ -59,12 +59,10 @@ int main ()
 	
 	displayHand(players[0]);
 
-
-
 	//Trump selection
 	
-	int trumpSuit = selectTrump();
-
+        int trumpSuit = selectTrump();
+	
 	//Stop the game if the input is invalid
 	
 	if (trumpSuit == -1)

@@ -73,4 +73,39 @@ void displayTrump (int trumpSuit)
 	}
 }
 
+//Select trump for the computer player
+
+int selectComputerTrump (Player player)
+{
+	//Store the number of cards in each  suit
+	
+	int suitCount[4] = {0,0,0,0};
+
+	//Store the selected trump suit
+	
+	int trumpSuit = 0;
+
+	//Count the cards in each suit
+	
+	for (int i = 0; i < player.cardCount; i++)
+	{
+		int suit = player.hand [i].suit;
+
+		suitCount[suit]++;
+	}
+
+	//Highest card count in hand
+	
+	for (int i = 1; i < 4; i++)
+	{
+		if (suitCount[i] > suitCount[trumpSuit])
+		{
+			trumpSuit = i;
+		}
+	}
+
+	//Return trump suit
+	
+	return trumpSuit;
+}
 
