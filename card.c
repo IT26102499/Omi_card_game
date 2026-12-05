@@ -71,4 +71,67 @@ void showCard(Card card)
 	       ranks[card.rank - 7],
 	       suits[card.suit]);
 }
-			
+
+//Initialize players
+
+void initializeplayers(Player players[])
+{
+	for (int i = 0; i < 4 ; i ++)
+	{
+		players[i].cardCount = 0;
+
+	}
+}
+
+// Distribute cards to game players
+
+int distributeCards(Card deck[], Player players[], int deckposition, int playercards)
+{
+	for (int round = 0; round < playercards; round ++)
+	{
+		for(int j = 0; j < 4; j ++)
+		{
+			//check the available space and cards
+			if (deckposition >= TOTAL_CARDS || players[j].cardCount >= HAND_SIZE)
+			{
+				return deckposition;
+			}
+
+			//Find the next empty position in game
+
+			int handposition = players[j].cardCount;
+
+			//Copy the current deck card
+
+			//Give the card to the player
+
+			players[j].hand[handposition] = deck[deckposition];
+
+			//Increse the player's card count
+
+			players[j].cardCount++;
+
+			//Move the next card
+
+			deckposition ++;
+		}
+	}
+
+	//Return the deck position
+	
+	return deckposition;
+}
+
+//Distribute the intial four card
+
+int distributeFirstCards (Card deck [], Player players[])
+{
+	return distributeCards (deck, players, 0, 4);
+}
+
+//Distribute the remaining four cards
+
+int distributeRemainingCards (Card deck [], Player players[])
+{
+	return distributeCards (deck, players, 16, 4);
+}
