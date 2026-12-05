@@ -1,0 +1,76 @@
+#include <stdio.h>
+#include "game.h"
+
+//Trump select by human player
+
+int selectTrump ()
+{
+	int choice = 0;
+
+        //Repeat until a valid suit is selected
+	      
+ 	while (choice < 1 || choice > 4)
+	{
+                //Trump selection menu
+
+		printf("\nSelect Trump Suit:\n");
+		printf ("1. Clubs\n");
+		printf ("2. Diamonds\n");
+		printf ("3. Hearts\n");
+		printf ("4. Spades\n");
+
+                //Get player's choice
+
+		printf ("Enter your choice : ");
+
+		if (scanf ("%d", &choice) != 1)
+		{
+			printf ("Invalid input. Exiting game.\n");
+
+			return -1;
+		}
+
+		//Error for an invalid choice
+                
+		if (choice < 1 || choice > 4)
+		{
+			printf ("Invalid choice. Try again.\n");
+		}
+	}
+
+	//Return the selected trump suit
+	
+	return choice -1;
+}
+
+//Display the selected trump suit: ");
+
+void displayTrump (int trumpSuit)
+{
+	printf("\n Selected Trump Suit : ");
+
+	switch (trumpSuit)
+	{
+		case 0:
+			printf("Clubs\n");
+			break;
+
+		case 1:
+			printf("Diamonds\n");
+			break;
+
+		case 2:
+			printf("Hearts\n");
+			break;
+
+		case 3:
+			printf ("Spades\n");
+			break;
+
+		default:
+			printf ("Invalid Suit\n");
+
+	}
+}
+
+

@@ -4,6 +4,7 @@
 
 #include "card.h"
 #include "player.h"
+#include "game.h"
 
 
 
@@ -15,9 +16,6 @@ int main ()
 
 	//Create four players
 	Player players[4];
-
-	//Store the dexk position
-	int deckposition = 0;
 
         //Set random number seed
 	srand(time(NULL));
@@ -45,7 +43,7 @@ int main ()
 
 	//Distribute the first four cards
 	
-	deckposition = distributeFirstCards(deck, players);
+	int deckposition = distributeFirstCards(deck, players);
 
 	printf ("\nFrist distribution completed.\n");
 	printf ("\nDeck position : %d\n", deckposition);
@@ -61,9 +59,22 @@ int main ()
 	
 	displayHand(players[0]);
 
+
+
 	//Trump selection
 	
-	printf("\n --Trump Selection --\n");
+	int trumpSuit = selectTrump();
+
+	//Stop the game if the input is invalid
+	
+	if (trumpSuit == -1)
+	{
+		return 0;
+	}
+
+	//Display the selected trump suit
+	
+	displayTrump(trumpSuit);
 
 	//Distribute the remaining four cards
 	

@@ -13,7 +13,7 @@ void displayHand (Player player)
 	for (int i = 0; i < player.cardCount; i++)
 	{
 		// card selection number
-		printf ("%d.", i + 1);
+		printf ("%d. ", i + 1);
 
 		//Card rank and suit
 		showCard(player.hand[i]);
