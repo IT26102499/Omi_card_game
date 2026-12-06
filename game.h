@@ -24,6 +24,17 @@ int findSuit (Player player, int suit);
 
 int validCard(Player player, int cardposition, int leadingSuit);
 
+//Determine the winner 
+
+int trickWinner(Card playerCards[], int leadingSuit, int trumpSuit);
+
+//Generating valid computer player moves
+
+int computerCard(Player player, int leadingSuit);
+
+//Computer partner stratergy
+
+int partnerCard (Player player, int leadingSuit, int winingPlayer);
 
 #endif
 

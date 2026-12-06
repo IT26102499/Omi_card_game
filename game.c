@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+
 #include "game.h"
 
 //Trump select by human player
@@ -162,3 +164,100 @@ int validCard(Player player, int cardposition, int leadingSuit)
 	return 1;
 }
 
+//Determine the winner of a trick
+
+int trickWinner(Card playedCards[], int leadingSuit, int trumpSuit)
+{
+	int winner = 0;
+        
+	//Compare thr remaing three cards
+	for (int i = 1; i < 4; i++)
+	{
+		//check the current card is a trump card
+		if (playedCards[i].suit == trumpSuit)
+		{
+			if(playedCards[winner].suit != trumpSuit)
+			{
+				winner = i;
+			}
+                        //Compare two trump cards
+			else if (playedCards[i].rank > playedCards[winner].rank)
+			{
+				winner = i;
+			}
+		}
+                
+		//Compare leading suit cards
+		else if (playedCards[i].suit == leadingSuit && playedCards[winner].suit != trumpSuit)
+		{
+			if (playedCards[i].rank > playedCards[winner].rank)
+			{
+				winner = i;
+			}
+		}
+	}
+
+	return winner;
+}
+
+//Valid cards select form computer player
+int computerCard(Player player, int leadingSuit)
+{
+	int vPositions [HAND_SIZE];
+	int vCount = 0;
+        
+	//Check valid card positions
+	for (int i = 0; i < player.cardCount; i ++)
+	{
+		if (validCard(player, i, leadingSuit) == 1)
+		{
+			vPositions[vCount] = i;
+			vCount ++;
+		}
+	}
+
+        //Check the  valid cards
+	if (vCount == 0)
+
+	{
+		return -1;
+	}
+
+	//Select a valid card position randomly
+	int  randomCard = rand () % vCount;
+
+	return vPositions[randomCard];
+}
+
+//Computer player card strategy
+
+int partnerCard (Player player, int leadingSuit, int winingPlayer)
+{
+	//Selected card position
+	int selectedPosition = -1;
+
+	//Check all cards in player's hand
+	for (int i = 0; i < player.cardCount; i++)
+	{
+		if(validCard(player, i, leadingSuit) == 0)
+		{
+			continue;
+		}
+
+		if (selectedPosition == -1)
+		{
+			selectedPosition = i;
+		}
+
+		else if (winingPlayer == 0 && player.hand [i].rank < player.hand[selectedPosition].rank)
+		{
+			selectedPosition = i;
+		}
+
+		else if (winingPlayer != 0 && player.hand[i].rank > player.hand[selectedPosition].rank)
+		{
+			selectedPosition = i;
+		}
+	}
+	return selectedPosition;
+}
