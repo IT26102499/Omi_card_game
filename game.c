@@ -657,3 +657,68 @@ void playMatch(void)
         printf("\nTeam 2 Wins the Match!\n");
     }
 }
+
+// Display the Omi game instructions
+void showInstructions(void)
+{
+    printf("\n====== GAME INSTRUCTIONS ======\n");
+
+    printf("1. The game has four players and two teams.\n");
+    printf("2. Players 1 and 3 belong to Team 1.\n");
+    printf("3. Players 2 and 4 belong to Team 2.\n");
+    printf("4. You control Player 1.\n");
+    printf("5. Each player receives eight cards.\n");
+    printf("6. Trump is selected after the first four cards.\n");
+    printf("7. Players must follow the leading suit if possible.\n");
+    printf("8. The highest trump card wins the trick.\n");
+    printf("9. If no trump is played, the highest leading suit card wins.\n");
+    printf("10. The trick winner leads the next trick.\n");
+    printf("11. Each deal contains eight tricks.\n");
+    printf("12. The team winning more tricks wins the deal.\n");
+    printf("13. If the trump selecting team wins, it earns one point.\n");
+    printf("14. If the opposing team wins, it earns two points.\n");
+    printf("15. After a draw, the next deal winner earns two points.\n");
+    printf("16. The first team to reach 10 or more points wins.\n");
+}
+
+// Display and manage the main menu
+void mainMenu(void)
+{
+    int choice = 0;
+
+    while (choice != 3)
+    {
+        printf("\n====== OMI CARD GAME ======\n");
+        printf("1. Start Game\n");
+        printf("2. Game Instructions\n");
+        printf("3. Exit\n");
+
+        printf("\nEnter your choice: ");
+
+        // Read the user's choice
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("Invalid input. Exiting game.\n");
+            return;
+        }
+
+        // Perform the selected action
+        switch (choice)
+        {
+            case 1:
+                playMatch();
+                break;
+
+            case 2:
+                showInstructions();
+                break;
+
+            case 3:
+                printf("\nThank you for playing Omi!\n");
+                break;
+
+            default:
+                printf("\nInvalid choice. Try again.\n");
+        }
+    }
+}

@@ -12,5 +12,10 @@ Player loadCards (void);
 //Remove a played card update the partner file
 Player updateCards (Player player, int cardposition);
 
+//initialize the game log file
+void clearLog(void);
+//append a message to the game log
+void writeLog(const char message[]);
+
 #endif
 

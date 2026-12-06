@@ -57,5 +57,10 @@ void updateScores(int scores[], int team1Tricks, int trumpSelector, int specialD
 
 //Manage the game
 void playMatch(void);
+//Display the game instructions
+void showInstructions(void);
+
+//Display and mange the main menu
+void mainMenu(void);
 #endif
 
