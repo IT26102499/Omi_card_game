@@ -23,3 +23,36 @@ void displayHand (Player player)
 	}
 
 }
+
+// select card human player hand
+
+int cardSelect(Player player)
+{
+	int choice = 0;
+
+        // Repeat until valid card number 
+	while (choice < 1 || choice > player.cardCount)
+	{
+		printf("\n Pick a card : ");
+
+                // check the input is an integer
+		if (scanf("%d", &choice) != 1)
+		{
+			printf("Invalid input. Exiting game. \n");
+
+			return -1;
+		}
+                
+		//Check the card number is valid
+		if (choice < 1 || choice > player.cardCount)
+		{
+			printf("Invalid choice. Try again.\n");
+
+		}
+	}
+
+        // Return the selected card index
+	return choice -1;
+	
+}
+

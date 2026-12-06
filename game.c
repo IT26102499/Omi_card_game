@@ -109,3 +109,56 @@ int selectComputerTrump (Player player)
 	return trumpSuit;
 }
 
+//Check whether the player has that given card
+
+int findCard(Player player, int suit)
+{
+	//check all cards in player's hand
+	
+	for (int i = 0; i < player.cardCount; i++)
+	{
+		if (player.hand[i].suit == suit)
+		{
+			return 1;
+		}
+	}
+
+
+	
+	return 0;
+}
+
+//Validate the selected card
+
+int validCard(Player player, int cardposition, int leadingSuit)
+{
+	//Check the card position is valid
+	
+	if (cardposition < 0 || cardposition >= player.cardCount)
+	{
+		return 0;
+	}
+        
+	if (leadingSuit == -1)
+	{
+		return 1;
+	}
+        
+	//Get the suit value from the player selected
+	int suitSelect = player.hand[cardposition].suit;
+
+        
+	if (suitSelect == leadingSuit)
+	{
+		return 1;
+	}
+       
+       	//Reject other suits if player has leading suit
+	if (findCard(player, leadingSuit) == 1)
+	{
+		return 0;
+	}
+
+	return 1;
+}
+

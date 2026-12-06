@@ -7,4 +7,8 @@
 
 void displayHand (Player player);
 
+//Select a crad on human's hand
+
+int cardSelect (Player player);
+
 #endif

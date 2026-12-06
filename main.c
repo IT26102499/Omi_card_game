@@ -29,14 +29,6 @@ int main ()
 	//Display all cards
 	printf("\n====== OMI CARD DECK ======\n\n");
 
-	for (int i = 0; i < TOTAL_CARDS; i++)
-	{
-		printf ("%d. ", i + 1);
-
-		showCard(deck[i]);
-
-	}
-
 	//Initialize players in the game
 	
 	initializeplayers(players);
@@ -68,10 +60,42 @@ int main ()
 	
 	deckposition = distributeRemainingCards(deck, players);
 
-	//Display the player1's (human player) complete hand
+	//Display human player all eight cards
 	
 	displayHand(players[0]);
 
+	//Select a card to play
+	
+	int cardposition = cardSelect(players[0]);
 
-	return 0;
+	if (cardposition == -1)
+	{
+		return 0;
+	}
+        
+	//Set a leading suit 
+
+	int leadingSuit = -1;
+
+	// Repeat unlit valid card is selected
+	
+	while (validCard(players[0], cardposition, leadingSuit) == 0)
+	{
+		printf("\nIN=nvalid Crad \n");
+
+		cardposition = cardSelect(players[0]);
+
+		if (cardposition == -1)
+	       	{
+			return 0;
+		}
+        }
+
+       //Display the selected card
+
+       printf ("\nSelected Card :");
+
+       showCard(players[0].hand[cardposition]);
+
+
 }

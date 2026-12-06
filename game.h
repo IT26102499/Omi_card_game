@@ -16,6 +16,14 @@ void displayTrump (int trumpSuit);
 
 int selectComputerTrump(Player player);
 
+//Check whether the player has the given suit
+
+int findSuit (Player player, int suit);
+
+//Validate selected card
+
+int validCard(Player player, int cardposition, int leadingSuit);
+
 
 #endif
 
