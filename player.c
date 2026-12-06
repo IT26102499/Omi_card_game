@@ -56,3 +56,25 @@ int cardSelect(Player player)
 	
 }
 
+//Remove a played card from the player's hand
+
+Player cardRemove (Player player, int cardposition)
+{
+	//Check the card position is valid
+	if (cardposition < 0 || cardposition >= player.cardCount)
+	{
+		return player;
+	}
+
+	//Shift remaining cards
+	
+	for (int i = cardposition; i < player.cardCount - 1; i ++)
+	{
+		player.hand[i] = player.hand[i + 1];
+	}
+
+	player.cardCount --;
+
+	return player;
+}
+

@@ -11,4 +11,9 @@ void displayHand (Player player);
 
 int cardSelect (Player player);
 
+//Remove a played card from player's hand
+
+Player cardRemove(Player player, int cardposition);
+
+
 #endif

@@ -97,5 +97,17 @@ int main ()
 
        showCard(players[0].hand[cardposition]);
 
+       //Remove the player card
+
+       players[0] = cardRemove(players[0], cardposition);
+
+       //Display the remaining cards
+
+       printf("\nRemaining Cards :\n");
+
+       displayHand(players[0]);
+
+       return 0;
+
 
 }
