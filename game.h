@@ -52,5 +52,10 @@ int playTrick (Player players[], int leader, int trumpSuit);
 //Manage all eight deal
 int playDeal(Player players[], int leader, int trumpSuit);
 
+//Update team scores 
+void updateScores(int scores[], int team1Tricks, int trumpSelector, int specialDeal);
+
+//Manage the game
+void playMatch(void);
 #endif
 

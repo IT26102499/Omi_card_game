@@ -500,3 +500,160 @@ int playDeal(Player players[], int leader, int trumpSuit)
 
     return team1Tricks;
 }
+
+// Update team scores after a deal
+void updateScores(int scores[], int team1Tricks,
+                  int trumpSelector, int specialDeal)
+{
+    int winningTeam;
+    int trumpTeam = trumpSelector % 2;
+    int points;
+
+    // Check for a draw
+    if (team1Tricks == 4)
+    {
+        printf("\nDeal Draw!\n");
+        return;
+    }
+
+    // Identify the winning team
+    if (team1Tricks > 4)
+    {
+        winningTeam = 0;
+    }
+    else
+    {
+        winningTeam = 1;
+    }
+
+    // Calculate points
+    if (specialDeal == 1)
+    {
+        points = 2;
+    }
+    else if (winningTeam == trumpTeam)
+    {
+        points = 1;
+    }
+    else
+    {
+        points = 2;
+    }
+
+    // Update the winning team's score
+    scores[winningTeam] += points;
+
+    // Display the deal winner and scores
+    printf("\nTeam %d Wins the Deal!\n", winningTeam + 1);
+    printf("Points Earned: %d\n", points);
+
+    printf("\n====== TEAM SCORES ======\n");
+    printf("Team 1: %d\n", scores[0]);
+    printf("Team 2: %d\n", scores[1]);
+}
+
+// Manage a complete Omi match
+void playMatch(void)
+{
+    Card deck[TOTAL_CARDS];
+    Player players[4];
+
+    int scores[2] = {0, 0};
+    int trumpSelector = 0;
+    int specialDeal = 0;
+    int dealNumber = 1;
+
+    // Continue until a team reaches 10 points
+    while (scores[0] < 10 && scores[1] < 10)
+    {
+        printf("\n====== DEAL %d ======\n", dealNumber);
+
+        // Prepare the deck and player hands
+        createDeck(deck);
+        shuffleDeck(deck);
+        initializeplayers(players);
+
+        // Distribute the first four cards
+        distributeFirstCards(deck, players);
+
+        int trumpSuit;
+
+        printf("\nTrump Selector: Player %d\n",
+               trumpSelector + 1);
+
+        // Select the trump suit
+        if (trumpSelector == 0)
+        {
+            displayHand(players[0]);
+            trumpSuit = selectTrump();
+        }
+        else
+        {
+            trumpSuit = selectComputerTrump(
+                players[trumpSelector]
+            );
+        }
+
+        // Check for invalid input
+        if (trumpSuit == -1)
+        {
+            return;
+        }
+
+        displayTrump(trumpSuit);
+
+        // Distribute the remaining four cards
+        distributeRemainingCards(deck, players);
+
+        // Save the partner's cards
+        saveCards(players[2]);
+
+        // Set the leading player
+        int leader = trumpSelector;
+
+        // Play all eight tricks
+        int team1Tricks = playDeal(
+            players, leader, trumpSuit
+        );
+
+        // Check for errors
+        if (team1Tricks == -1)
+        {
+            return;
+        }
+
+        // Update team scores
+        updateScores(scores, team1Tricks,
+                     trumpSelector, specialDeal);
+
+        // Set the special deal indicator
+        if (team1Tricks == 4)
+        {
+            specialDeal = 1;
+        }
+        else
+        {
+            specialDeal = 0;
+        }
+
+        // Rotate the trump selector
+        trumpSelector = (trumpSelector + 1) % 4;
+
+        dealNumber++;
+    }
+
+    // Display the final match results
+    printf("\n====== MATCH RESULTS ======\n");
+
+    printf("Team 1: %d\n", scores[0]);
+    printf("Team 2: %d\n", scores[1]);
+
+    if (scores[0] >= 10)
+    {
+        printf("\nTeam 1 Wins the Match!\n");
+    }
+    else
+    {
+        printf("\nTeam 2 Wins the Match!\n");
+    }
+}
