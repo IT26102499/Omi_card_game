@@ -239,25 +239,69 @@ int partnerCard (Player player, int leadingSuit, int winingPlayer)
 	//Check all cards in player's hand
 	for (int i = 0; i < player.cardCount; i++)
 	{
+		//Skip invalid cards
 		if(validCard(player, i, leadingSuit) == 0)
 		{
 			continue;
 		}
-
+                
+		//select first valid card
 		if (selectedPosition == -1)
 		{
 			selectedPosition = i;
 		}
 
+                //lowest rank when the human is wining
 		else if (winingPlayer == 0 && player.hand [i].rank < player.hand[selectedPosition].rank)
 		{
 			selectedPosition = i;
 		}
-
+                
+		//Highest rank when the human is wining
 		else if (winingPlayer != 0 && player.hand[i].rank > player.hand[selectedPosition].rank)
 		{
 			selectedPosition = i;
 		}
 	}
 	return selectedPosition;
+}
+
+//Computer opponent stratergy
+
+int opponentCard(Player player, int leadingSuit, int winingPlayer)
+{
+	int selectedPosition = -1;
+
+	for (int i = 0; i < player.cardCount; i++)
+	{
+		//Skip invalid cards
+		if (validCard(player, i, leadingSuit) == 0)
+		{
+			continue;
+		}
+		
+		//First valid card
+
+		if (selectedPosition == -1)
+		{
+			selectedPosition = i;
+		}
+
+		//Lowest rank when the same team is winning
+		else if (winingPlayer == 1 || winingPlayer == 3)
+		{
+			if (player.hand [i].rank < player.hand[selectedPosition].rank)
+			{
+				selectedPosition = i;
+			}
+		}
+
+		//Highest rank otherwise
+		else if (player.hand[i].rank > player.hand[selectedPosition].rank)
+		{
+			selectedPosition = i;
+		}
+	}
+
+	return selectedPosition ;
 }

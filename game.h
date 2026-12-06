@@ -36,5 +36,10 @@ int computerCard(Player player, int leadingSuit);
 
 int partnerCard (Player player, int leadingSuit, int winingPlayer);
 
+//Computer opponent stratergy
+
+int opponentCard (Player player, int leadingSuit, int winingPlayer);
+
+
 #endif
 
