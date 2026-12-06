@@ -5,6 +5,7 @@
 #include "card.h"
 #include "player.h"
 #include "game.h"
+#include "file.h"
 
 
 
@@ -60,54 +61,21 @@ int main ()
 	
 	deckposition = distributeRemainingCards(deck, players);
 
-	//Display human player all eight cards
-	
-	displayHand(players[0]);
-
-	//Select a card to play
-	
-	int cardposition = cardSelect(players[0]);
-
-	if (cardposition == -1)
-	{
-		return 0;
-	}
+	// Save the computer partner's cards
+        saveCards(players[2]);
         
-	//Set a leading suit 
+	// Set the first leading player
+        int leader = 0;
 
-	int leadingSuit = -1;
+        // Play a complete deal
+        int team1Tricks = playDeal(players, leader, trumpSuit);
 
-	// Repeat unlit valid card is selected
-	
-	while (validCard(players[0], cardposition, leadingSuit) == 0)
-	{
-		printf("\nIN=nvalid Crad \n");
-
-		cardposition = cardSelect(players[0]);
-
-		if (cardposition == -1)
-	       	{
-			return 0;
-		}
+        // Check for errors
+        if (team1Tricks == -1)
+        {
+	       	return 0;
         }
 
-       //Display the selected card
-
-       printf ("\nSelected Card :");
-
-       showCard(players[0].hand[cardposition]);
-
-       //Remove the player card
-
-       players[0] = cardRemove(players[0], cardposition);
-
-       //Display the remaining cards
-
-       printf("\nRemaining Cards :\n");
-
-       displayHand(players[0]);
-
-       return 0;
-
-
+        return 0;
+	
 }

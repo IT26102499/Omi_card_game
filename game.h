@@ -40,6 +40,17 @@ int partnerCard (Player player, int leadingSuit, int winingPlayer);
 
 int opponentCard (Player player, int leadingSuit, int winingPlayer);
 
+//Find the current winning card
+
+int trickWinner(Card playedCards[], int playedCount, int trumpSuit);
+
+
+//Manage one complete trick
+
+int playTrick (Player players[], int leader, int trumpSuit);
+
+//Manage all eight deal
+int playDeal(Player players[], int leader, int trumpSuit);
 
 #endif
 

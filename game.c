@@ -2,6 +2,8 @@
 #include <stdlib.h>
 
 #include "game.h"
+#include "player.h"
+#include "file.h"
 
 //Trump select by human player
 
@@ -304,4 +306,197 @@ int opponentCard(Player player, int leadingSuit, int winingPlayer)
 	}
 
 	return selectedPosition ;
+}
+
+//Find the current winning card
+
+int currentTrickWinner (Card playedCards[], int playedCount, int trumpSuit)
+{
+	if (playedCount == 0)
+	{
+		return -1;
+	}
+
+	int winner = 0;
+
+	for (int i = 1; i < playedCount; i++)
+	{
+		//A trump card beats a non trump card
+		if (playedCards[i].suit == trumpSuit && playedCards[winner].suit != trumpSuit)
+		{
+			winner = i;
+		}
+
+		//Compare cards of the same suit
+
+		else if (playedCards[i].suit == playedCards[winner].suit && playedCards[i].rank > playedCards [winner].rank)
+		{
+			winner = i;
+		}
+	}
+	
+	return winner;
+}
+
+//Manage one complete trick
+
+int playTrick(Player players [], int leader, int trumpSuit)
+{
+	Card playedCards[4];
+
+	int leadingSuit = -1;
+	int winingPlayer = -1;
+        
+	//All four players to play a card
+	for (int i = 0; i < 4; i ++)
+	{
+		int currentPlayer = (leader + i) % 4;
+		int cardposition = -1;
+
+		printf ("\nPlayer %d's Turn\n", currentPlayer + 1);
+
+		//Human player
+		if (currentPlayer == 0)
+		{
+			displayHand(players[0]);
+
+			cardposition = cardSelect(players[0]);
+
+			if (cardposition == -1)
+			{
+				return -1;
+			}
+
+			//Repeat until a valid catd is selected
+
+			while (validCard(players[0], cardposition, leadingSuit) == 0)
+			{
+				printf("\nInvalid Card. Try again.\n");
+
+				cardposition = cardSelect(players[0]);
+
+				if (cardposition == -1)
+				{
+					return -1;
+				}
+			}
+		}
+
+		//Computer partner
+
+		else if (currentPlayer == 2)
+		{
+			//loard partner cards
+			players[2] = loadCards ();
+			
+			//Select a partner card
+
+			cardposition = partnerCard (players[2], leadingSuit, winingPlayer);
+		}
+
+		//Computer opponents
+		
+		else
+		{
+			cardposition = opponentCard(players[currentPlayer], leadingSuit, winingPlayer);
+		}
+
+		//Check the selected card position
+
+		if (cardposition < 0 || cardposition >= players[currentPlayer].cardCount)
+		{
+			return -1;
+		}
+
+		//Store the played card
+
+		playedCards[i] = players[currentPlayer].hand[cardposition];
+
+		//Set leading suit using the first card
+
+		if (i == 0)
+		{
+			leadingSuit = playedCards[i].suit;
+		}
+
+		//Display the played card
+
+		printf("Played Card : ");
+		showCard(playedCards [i]);
+
+		//Remove the played card and update the partner file
+
+		if (currentPlayer == 2)
+		{
+			players[2] = updateCards(players[2], cardposition);
+		}
+		else
+		{
+
+			players[currentPlayer] = cardRemove(players[currentPlayer], cardposition);
+		}
+
+		//Find the current winning card
+
+		int winner = trickWinner(playedCards, i + 1, trumpSuit);
+
+		//Find the actual wining player
+		winingPlayer = (leader + winner ) %4;
+	}
+
+	//Find the final trick winner
+	
+	int winner = trickWinner(playedCards, leadingSuit, trumpSuit);
+
+	int gameWinner = (leader + winner) % 4;
+
+	printf ("\nTrick Winner : Player %d\n", gameWinner + 1);
+
+	return gameWinner;
+}
+
+// Manage all eight tricks in a deal
+int playDeal(Player players[], int leader, int trumpSuit)
+{
+    int team1Tricks = 0;
+    int team2Tricks = 0;
+
+    // Play eight tricks
+    for (int i = 0; i < HAND_SIZE; i++)
+    {
+        printf("\n====== TRICK %d ======\n", i + 1);
+
+        int gameWinner = playTrick(players, leader, trumpSuit);
+
+        // Check for errors
+        if (gameWinner == -1)
+        {
+            return -1;
+        }
+
+        // Update team trick counts
+        if (gameWinner == 0 || gameWinner == 2)
+        {
+            team1Tricks++;
+        }
+        else
+        {
+            team2Tricks++;
+        }
+
+        // Set the next leading player
+        leader = gameWinner;
+
+        // Display current trick counts
+        printf("\nTeam 1 Tricks: %d\n", team1Tricks);
+        printf("Team 2 Tricks: %d\n", team2Tricks);
+    }
+
+    // Display the deal results
+    printf("\n====== DEAL RESULTS ======\n");
+
+    printf("Team 1 Tricks: %d\n", team1Tricks);
+    printf("Team 2 Tricks: %d\n", team2Tricks);
+
+    return team1Tricks;
 }
